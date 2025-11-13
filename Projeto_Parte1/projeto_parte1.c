@@ -14,8 +14,7 @@ Data: 12/11/2025
 
 int main(){
 
-    // lendo N
-    int n;
+    int n, encontrado = 0, estado = 0;
     scanf("%d", &n);
 
     // verifica se n eh um valor valido
@@ -36,12 +35,9 @@ int main(){
 
     // cria matriz alocada dinamicamente e verifica se a alocação funcionou
     int **matriz = (int**)malloc(2 * sizeof(int*));
-    if(matriz == NULL){
-        return 1;
-    }
+    if(matriz == NULL){ return 1;}
 
      /* 
-        atrbui NULL para limpar a matriz
         matriz[0] contem os tipos 
         matriz[1] contem as quantidades dos segmentos
     */
@@ -122,9 +118,31 @@ int main(){
         {5,0,0} // ESTADO 4; avança de encontrar tipo 1 
     };
 
+    // loop para percorrer os tipos e passar pelos estados do DFA
+    for (int i = 0; i < k; i++) {
+        int tipo = matriz[0][i];
 
-    // LOOP PARA PERCORRER OS TIPOS E VERIFICAR SE O PADRÃO É ENCONNTRADO
+        if (tipo == -1)
+        {
+            estado = 0; // reseta para o estado inicial se encontrar um tipo inválido
+            continue;
+        }
+        
+        estado = dfa[estado][tipo - 1];
+        
+        // verifica se chegou ao estado final
+        if (estado == 5) {
+            encontrado = 1;
+            break;
+        }
+    }
     
+    // imprime o resultado
+    if (encontrado) {
+        printf("Resultado: Padrao encontrado.\n");
+    } else {
+        printf("Resultado: Padrao nao encontrado.\n");
+    }
 
     // limpa a mempria
     free(vetor);
