@@ -11,6 +11,60 @@ Data: 12/11/2025
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+typedef int TipoChave;
+
+typedef struct {
+    int tipo;
+    int contagem;
+} TipoItem;
+
+typedef struct TipoCelula *TipoApontador;
+
+typedef struct TipoCelula {
+    TipoItem Item;
+    TipoApontador Prox;
+} TipoCelula;
+
+typedef struct {
+    TipoApontador Primeiro, Ultimo;
+} TipoLista;
+
+// inserção das funções do ziviani
+void FLVazia(TipoLista *Lista) {
+    Lista -> Primeiro = (TipoApontador) malloc(sizeof(TipoCelula));
+    Lista -> Ultimo = Lista -> Primeiro;
+    Lista -> Primeiro -> Prox = NULL;
+}
+
+int Vazia(TipoLista Lista) {
+    return (Lista.Primeiro == Lista.Ultimo); 
+}
+
+void Insere(TipoItem x, TipoLista *Lista) {
+    Lista -> Ultimo -> Prox = (TipoApontador) malloc(sizeof(TipoCelula));
+    Lista -> Ultimo = Lista -> Ultimo -> Prox;
+    Lista -> Ultimo -> Item = x;
+    Lista -> Ultimo -> Prox = NULL;
+}
+
+void Retira(TipoApontador p, TipoLista *Lista, TipoItem *Item) {
+    TipoApontador q;
+    
+    if (Vazia(*Lista ) || p == NULL || p->Prox == NULL) { 
+        printf ("Erro: Lista vazia ou posicao nao existe\n");
+        return;
+    }
+    
+    q = p->Prox;
+    *Item = q -> Item;
+    p -> Prox = q -> Prox;
+
+    if (p -> Prox == NULL){
+        Lista -> Ultimo = p;
+    }
+
+    free(q);
+}
 
 int main(){
 
@@ -22,6 +76,10 @@ int main(){
         return 1;
     }
 
+    // inicialização da lista
+    TipoLista listaDeSegmentos;
+    FLVazia(&listaDeSegmentos);
+
     // faz a alocacao dinamica dos vetores dos elementos e verifica se a alocação funcioinou
     int *vetor = (int*)malloc(n * sizeof(int));
     if (vetor == NULL){
@@ -32,20 +90,6 @@ int main(){
     for(int i = 0; i < n; ++i){
         scanf("%d", &vetor[i]);
     }
-
-    // cria matriz alocada dinamicamente e verifica se a alocação funcionou
-    int **matriz = (int**)malloc(2 * sizeof(int*));
-    if(matriz == NULL){ return 1;}
-
-     /* 
-        matriz[0] contem os tipos 
-        matriz[1] contem as quantidades dos segmentos
-    */
-    matriz[0] = NULL;
-    matriz[1] = NULL;
-
-    // k armazena a quantidade de tipos encontrados; capacidade armazena o tamanho total da matriz;
-    int k = 0, capacidade = 0;
 
     // loop para preencher os valores da matriz
     for(int i = 0; i < n; ){
@@ -76,29 +120,10 @@ int main(){
                 break;
         }
 
-        // aumenta os valores da matriz se necessario
-        if(k == capacidade){
-            capacidade = (capacidade == 0) ? 20 : capacidade * 2;
-
-            // aumenta as colunas da primeira linha (tipos)
-            int *temp0 = (int*)realloc(matriz[0], capacidade * sizeof(int));
-            if(temp0 == NULL){
-                return 1;
-            }
-            matriz[0] = temp0;
-
-            // aumenta as colunas da segunda linha (contagens)
-            int *temp1 = (int*)realloc(matriz[1], capacidade * sizeof(int));
-            if(temp1 == NULL){
-                return 1;
-            }
-            matriz[1] = temp1;
-        }
-
-        // armazena os dados na matriz 
-        matriz[0][k] = tipo;
-        matriz[1][k] = contagem;
-        k++;
+        TipoItem novoSegmento;
+        novoSegmento.tipo = tipo;    
+        novoSegmento.contagem = contagem;
+        Insere(novoSegmento, &listaDeSegmentos);
     }
 
     /*  
@@ -119,11 +144,11 @@ int main(){
     };
 
     // loop para percorrer os tipos e passar pelos estados do DFA
-    for (int i = 0; i < k; i++) {
-        int tipo = matriz[0][i];
+    TipoApontador Aux = listaDeSegmentos.Primeiro->Prox;
+    while(Aux != NULL){
+        int tipo = Aux->Item.tipo;
 
-        if (tipo == -1)
-        {
+        if (tipo == -1){
             estado = 0; // reseta para o estado inicial se encontrar um tipo inválido
             continue;
         }
@@ -135,6 +160,8 @@ int main(){
             encontrado = 1;
             break;
         }
+
+        Aux = Aux->Prox;
     }
     
     // imprime o resultado
@@ -144,11 +171,7 @@ int main(){
         printf("Resultado: Padrao nao encontrado.\n");
     }
 
-    // limpa a mempria
     free(vetor);
-    free(matriz[0]);
-    free(matriz[1]);
-    free(matriz);
 
     return 0;
 }
