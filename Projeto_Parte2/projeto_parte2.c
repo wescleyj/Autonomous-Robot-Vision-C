@@ -170,6 +170,7 @@ int main(){
 
             if (tipo == -1){
                 estado = 0; // reseta para o estado inicial se encontrar um tipo inválido
+                Aux = Aux->Prox;
                 continue;
             }
             
@@ -199,6 +200,12 @@ int main(){
 
         // libera a memória alocada para o vetor
         free(vetor);  
+
+        TipoItem itemVazio;
+        while (!Vazia(listaDeSegmentos)) {
+        	Retira(listaDeSegmentos.Primeiro, &listaDeSegmentos, &itemVazio);
+        }
+        free(listaDeSegmentos.Primeiro);
     }
 
     // Print do vetor de pontos médios para verificação
