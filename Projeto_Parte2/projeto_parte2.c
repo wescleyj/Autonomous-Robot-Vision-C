@@ -208,57 +208,73 @@ int main(){
         free(listaDeSegmentos.Primeiro);
     }
 
-    // Print do vetor de pontos médios para verificação
-    for (int i = 0; i < l; i++) {
-        printf("%d ", pontos_medios[i]);
-    }
-    printf("\n");
-
-    // armazena a contagem das linhas invalidas (fora do padrao)
     int linhas_invalidas = 0;
 
-    // faz um loop até achar o primeiro valor válido
-    while(linhas_invalidas < l && pontos_medios[linhas_invalidas] == -100){
-        linhas_invalidas++;
+    // faz um loop para contar as linhas invalidas
+    for(int i = 0; i < l; ++i){
+        if(pontos_medios[i] == -100){
+            linhas_invalidas++;
+        }
+    }
+    
+    int linhas_validas = l - linhas_invalidas;
+
+    // verifica se existe pelo menos 70% das linhas válidas
+    if((double)linhas_validas/l < 0.7){
+        printf("Resultado: Formato da pista nao estimado.\n");
+        free(pontos_medios);
+        return 0;
     }
 
-    // armazena o primeiro valor valido em pm_anterior
-    int pm_anterior = pontos_medios[linhas_invalidas];
+    int aux = 0;
+
+    // loop para pegar a linha do primeiro valor valido
+    while(aux < l && pontos_medios[aux] == -100){
+        aux++;
+    }
+
+    int pm_anterior = -1;
+
+    // armazena o primeiro valor valido (se houver) em pm_anterior
+    if(aux < l){
+        pm_anterior = pontos_medios[aux];
+    }
 
     // armazena o valor da soma das diferenças dos pontos médios das linhas vpalidas
     int tendencia = 0;
 
-    // inicia o loop da posicao do último valor válido + 1
-    for(int i = linhas_invalidas + 1; i < l; ++i){
+    // armazena a quantidade de somas feitas dentro do loop
+    int somas = 0;
 
-        // incrementa linhas_invalidas toda vez que encontra uma linha fora do padrão
+    // inicia o loop da posicao do último valor válido + 1
+    for(int i = aux + 1; i < l; ++i){
+
+        // pula linhas invalidas
         if(pontos_medios[i] == -100){
-            linhas_invalidas++;
             continue;
         }
 
-        // incrementa a diferença dos pontos médios
+        // soma a diferença dos pontos médios
         tendencia += (pontos_medios[i] - pm_anterior);
 
+        // incrementa a quantidade de somas
+        somas++;
+
+        // atualiza o valor do ponto medio anterior
         pm_anterior = pontos_medios[i];
     }
 
-    // pega a quantidade de linhas válidas para fazer o cálculo da tendência média
-    int linhas_validas = l - linhas_invalidas;
-
     // faz o cálculo da tendência média
-    int tendencia_media = tendencia/linhas_validas;
-
-    printf("\n\nTendencia Media = %d\n\n", tendencia_media);
-
-    // se linhas validas < 70%, o formato não é estimado
-    if((double)linhas_validas/l < 0.7){
-        printf("Resultado: Formato da pista nao estimado.\n");
-    } else if(tendencia_media > 2){
+    int tendencia_media = (somas != 0) ? (tendencia/somas) : 0;
+    
+    // se a tendencia media for maior que 2 (valor utilizado como margem), os pontos médios tendem à esquerda
+    if(tendencia_media > 2){
         printf("Resultado: Curva a esquerda.\n");
     } else if(tendencia_media < -2){
+        // se a tendencia media < -2, os pontos médios tendem à direita
         printf("Resultado: Curva a direita.\n");
     } else {
+        // se a tendencia média estiver dentro do intervalo [-2,2], os pontos tendem a seguir uma linha reta
         printf("Resultado: Pista em linha reta.\n");
     }
 
