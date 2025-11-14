@@ -207,54 +207,52 @@ int main(){
     }
     printf("\n");
 
-    /* INICIO DA LOGICA DE IDENTIFICAÇÃO DO FORMATO DA PISTA
-    Vetor pontos_medios já preenchido, agora é necessário analisar os valores para determinar o formato da pista
-    basicamente um if else if para cada formato possível
-    Se todos os pontos médios forem -100, então é pista desconhecida, isso pode complicar a analise, considerar criar um outro vetor 
-    para contar quantos padrões foram encontrados(mas funciona desse jeito) */
+    // armazena a contagem das linhas invalidas (fora do padrao)
+    int linhas_invalidas = 0;
 
-    int curva_direita = 0;
-    int curva_esquerda = 0;
-    int linha_reta = 0;
-
-    // encontra o primeiro ponto médio válido
-    int invalido = 0;
-
-    while(invalido < l && pontos_medios[invalido] == -100){
-        invalido++;
+    // faz um loop até achar o primeiro valor válido
+    while(linhas_invalidas < l && pontos_medios[linhas_invalidas] == -100){
+        linhas_invalidas++;
     }
 
-    int pm_anterior = pontos_medios[invalido];
+    // armazena o primeiro valor valido em pm_anterior
+    int pm_anterior = pontos_medios[linhas_invalidas];
 
-    for(int i = invalido + 1; i < l; ++i){
+    // armazena o valor da soma das diferenças dos pontos médios das linhas vpalidas
+    int tendencia = 0;
+
+    // inicia o loop da posicao do último valor válido + 1
+    for(int i = linhas_invalidas + 1; i < l; ++i){
+
+        // incrementa linhas_invalidas toda vez que encontra uma linha fora do padrão
         if(pontos_medios[i] == -100){
-            invalido++;
+            linhas_invalidas++;
             continue;
         }
 
-        int diferenca = pontos_medios[i] - pm_anterior;
-
-        if(diferenca >= -2 && diferenca <= 2){
-            linha_reta++;
-        } else if(diferenca < 2){
-            curva_direita++;
-        } else {
-            curva_esquerda++;
-        }
+        // incrementa a diferença dos pontos médios
+        tendencia += (pontos_medios[i] - pm_anterior);
 
         pm_anterior = pontos_medios[i];
     }
 
-    printf("total linhas: %d\nlinha reta: %d\ncurva direita: %d\ncurva esquerda: %d\n", l, linha_reta, curva_direita, curva_esquerda);
+    // pega a quantidade de linhas válidas para fazer o cálculo da tendência média
+    int linhas_validas = l - linhas_invalidas;
 
-    if((double)invalido/l > 0.3){
+    // faz o cálculo da tendência média
+    int tendencia_media = tendencia/linhas_validas;
+
+    printf("\n\nTendencia Media = %d\n\n", tendencia_media);
+
+    // se linhas validas < 70%, o formato não é estimado
+    if((double)linhas_validas/l < 0.7){
         printf("Resultado: Formato da pista nao estimado.\n");
-    } else if(linha_reta > curva_direita && linha_reta > curva_esquerda){
-        printf("Resultado: Pista em linha reta.\n");
-    } else if(curva_direita > linha_reta && curva_direita > curva_esquerda){
-        printf("Resultado: Curva a direita.\n");
-    } else if(curva_esquerda > linha_reta && curva_esquerda > curva_direita){
+    } else if(tendencia_media > 2){
         printf("Resultado: Curva a esquerda.\n");
+    } else if(tendencia_media < -2){
+        printf("Resultado: Curva a direita.\n");
+    } else {
+        printf("Resultado: Pista em linha reta.\n");
     }
 
     free(pontos_medios);
