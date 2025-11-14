@@ -79,7 +79,7 @@ int main(){
 
     if (l <= 0) {return 1;}
 
-    for (int i = 0; i < l; i++)
+    for (int linha = 0; linha < l; linha++)
     {
         int encontrado = 0, estado = 0;
         int ponto_medio;
@@ -191,15 +191,21 @@ int main(){
 
         // armazena o ponto médio se o padrão foi encontrado
         if (encontrado) {
-            pontos_medios[i] = ponto_medio;
+            pontos_medios[linha] = ponto_medio;
         }
         else {
-            pontos_medios[i] = -100; // valor indicando que o padrão não foi encontrado
+            pontos_medios[linha] = -100; // valor indicando que o padrão não foi encontrado
         }
 
         // libera a memória alocada para o vetor
         free(vetor);  
     }
+
+    // Print do vetor de pontos médios para verificação
+    for (int i = 0; i < l; i++) {
+        printf("%d ", pontos_medios[i]);
+    }
+    printf("\n");
 
     /* INICIO DA LOGICA DE IDENTIFICAÇÃO DO FORMATO DA PISTA
      Vetor pontos_medios já preenchido, agora é necessário analisar os valores para determinar o formato da pista
