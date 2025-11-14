@@ -208,10 +208,56 @@ int main(){
     printf("\n");
 
     /* INICIO DA LOGICA DE IDENTIFICAÇÃO DO FORMATO DA PISTA
-     Vetor pontos_medios já preenchido, agora é necessário analisar os valores para determinar o formato da pista
-     basicamente um if else if para cada formato possível
-     Se todos os pontos médios forem -100, então é pista desconhecida, isso pode complicar a analise, considerar criar um outro vetor 
-     para contar quantos padrões foram encontrados(mas funciona desse jeito) */
+    Vetor pontos_medios já preenchido, agora é necessário analisar os valores para determinar o formato da pista
+    basicamente um if else if para cada formato possível
+    Se todos os pontos médios forem -100, então é pista desconhecida, isso pode complicar a analise, considerar criar um outro vetor 
+    para contar quantos padrões foram encontrados(mas funciona desse jeito) */
+
+    int curva_direita = 0;
+    int curva_esquerda = 0;
+    int linha_reta = 0;
+
+    // encontra o primeiro ponto médio válido
+    int invalido = 0;
+
+    while(invalido < l && pontos_medios[invalido] == -100){
+        invalido++;
+    }
+
+    int pm_anterior = pontos_medios[invalido];
+
+    for(int i = invalido + 1; i < l; ++i){
+        if(pontos_medios[i] == -100){
+            invalido++;
+            continue;
+        }
+
+        int diferenca = pontos_medios[i] - pm_anterior;
+
+        if(diferenca >= -2 && diferenca <= 2){
+            linha_reta++;
+        } else if(diferenca < 2){
+            curva_direita++;
+        } else {
+            curva_esquerda++;
+        }
+
+        pm_anterior = pontos_medios[i];
+    }
+
+    printf("total linhas: %d\nlinha reta: %d\ncurva direita: %d\ncurva esquerda: %d\n", l, linha_reta, curva_direita, curva_esquerda);
+
+    if((double)invalido/l > 0.3){
+        printf("Resultado: Formato da pista nao estimado.\n");
+    } else if(linha_reta > curva_direita && linha_reta > curva_esquerda){
+        printf("Resultado: Pista em linha reta.\n");
+    } else if(curva_direita > linha_reta && curva_direita > curva_esquerda){
+        printf("Resultado: Curva a direita.\n");
+    } else if(curva_esquerda > linha_reta && curva_esquerda > curva_direita){
+        printf("Resultado: Curva a esquerda.\n");
+    }
+
+    free(pontos_medios);
 
     return 0;
 }
