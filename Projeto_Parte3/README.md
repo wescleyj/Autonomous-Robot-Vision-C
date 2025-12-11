@@ -1,53 +1,41 @@
-# Projeto LAEDI — Parte II: Estimativa do Formato da Pista
+# Projeto LAEDI — Parte III: Detecção de Impedimentos na Pista
 
-Este documento descreve os requisitos para a segunda parte do projeto de Laboratório de Algoritmos e Estruturas de Dados I.
+Este documento descreve os requisitos para a terceira parte do projeto de Laboratório de Algoritmos e Estruturas de Dados I.
 
 ## Objetivo
 
-O objetivo desta etapa é estimar o formato geral da pista, classificando-o em uma das três categorias: **pista em curva à esquerda**, **pista em curva à direita** ou **pista em linha reta**.
-
-Essa estimativa será baseada na análise das posições sucessivas dos pontos médios da pista, calculados a partir de $L$ linhas diferentes da imagem.
+O objetivo desta etapa é realizar a detecção de impedimentos (obstáculos) na imagem da pista, considerando as informações de vários perfis (linhas). O sistema deve analisar cada perfil e determinar se a pista está normal ou impedida.
 
 ## Requisitos de Implementação
 
 1.  **Entrada de Dados:**
-    * A primeira linha contém um inteiro $L$ (número de linhas a processar).
-    * Seguem $L$ blocos de dados. Cada bloco é composto por:
-        * Uma linha contendo um inteiro $N$ (número de elementos/pixels da linha).
-        * A linha seguinte contendo $N$ valores inteiros (pixels) separados por espaço.
+    * A primeira linha contém um inteiro $L$ que representa o número de perfis (linhas) a serem processados.
+    * Nas linhas seguintes, para cada um dos $L$ perfis, haverá:
+        * Uma linha com o valor de $N$ (número de pixels/elementos do perfil).
+        * Uma linha contendo os $N$ valores inteiros dos elementos, separados por espaço em branco.
 
 2.  **Processamento:**
-    * O código da Parte I poderá ser reutilizado para processar cada uma das $L$ linhas.
-    * Para cada linha onde o padrão da pista for encontrado, deve-se calcular o **ponto médio** do segmento da pista (parte vermelha).
-    * O ponto médio é calculado como $(p + q) / 2$, onde $p$ e $q$ são as posições de início e fim do segmento. O resultado deve ser um número inteiro (arredondado, se necessário).
-    * O programa deve verificar se o padrão da pista foi encontrado em, no mínimo, **70%** do total de $L$ linhas.
-    * Se a condição de 70% for atendida, o programa deve analisar a sequência dos pontos médios calculados para estimar o formato da pista (o método exato de análise fica a critério do grupo).
-        * **Curva à esquerda:** Pontos médios tendem a se deslocar para a esquerda (valores menores) nas linhas sucessivas.
-        * **Curva à direita:** Pontos médios tendem a se deslocar para a direita (valores maiores).
-        * **Linha reta:** Pontos médios tendem a permanecer em posições próximas (pouca variação).
+    * O código da Parte II poderá ser reutilizado como base para a implementação.
+    * A detecção deve identificar alterações no padrão da pista.
+    * **Padrão Normal:** A sequência de cores da pista sem obstáculos é `1 3 2 3 1` (Preto, Branco, Vermelho, Branco, Preto).
+    * **Padrão com Impedimento:** Quando há um obstáculo, a região da pista (cor 2) é dividida, gerando novos segmentos (exemplo: `1 3 2 3 2 3 1`).
+    * O critério para detecção final deve considerar que se o padrão de obstáculo for encontrado em pelo menos um perfil, considera-se que há impedimento.
+    * O algoritmo deve ser robusto para lidar com perfis que tenham falhas de iluminação ou onde a pista não aparece completa.
 
 3.  **Saída de Dados:**
-    * O programa deve imprimir **exatamente** uma das seguintes linhas, sem acentuação, com base na estimativa:
+    * O programa deve imprimir na tela **exatamente** uma das frases abaixo, sem acentuação ou cedilha:
+    ```text
+    Resultado: Pista sem impedimento.
     ```
-    Resultado: Curva a direita.
-    ```
-    * ou
-    ```
-    Resultado: Curva a esquerda.
-    ```
-    * ou
-    ```
-    Resultado: Pista em linha reta.
-    ```
-    * ou (caso menos de 70% das linhas contenham o padrão)
-    ```
-    Resultado: Formato da pista nao estimado.
+    * Ou:
+    ```text
+    Resultado: Pista com impedimento.
     ```
 
 ## Outros Requisitos
 
 * **Linguagem:** C ou C++.
-* **Ambiente:** Deve ser implementado em sistema Linux.
-* **Compilação:** O programa deve compilar sem erros ou avisos (warnings) com `gcc/g++`.
-* **Restrições:** Não é permitido o uso de código de terceiros ou da internet. A solução deve ser implementada pelos próprios alunos.
-* **Organização:** O código deve estar bem organizado, identado e conter comentários explicativos relevantes.
+* **Ambiente:** Sistema Linux.
+* **Compilação:** O código deve compilar sem erros ou *warnings* utilizando `gcc` ou `g++`.
+* **Autoria:** Não é permitido o uso de código de terceiros ou retirado da internet.
+* **Organização:** O código deve estar bem organizado, indentado e conter comentários explicativos.

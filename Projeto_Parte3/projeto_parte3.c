@@ -142,7 +142,7 @@ int main(){
         /*  
             TABELA DFA ALTERADA
             Estados 0 a 5: padrao 13231
-            Estados 6 a 10: tratamento do impedimento
+            Estados 6 a 9: tratamento do impedimento
 
             colunas: 0 -> tipo 1 (preto); 1 -> tipo 2 (vermehlo); 2 -> tipo 3 (brancc)
             
