@@ -4,7 +4,6 @@ O documento está estruturado para apresentar o projeto como um todo, dividindo 
 
 -----
 
-````markdown
 # Projeto LAEDI — Análise de Imagens de Pista
 
 Este repositório contém o desenvolvimento do projeto semestral da disciplina de **Laboratório de Algoritmos e Estruturas de Dados I (LAEDI)** do **CEFET-MG**.
