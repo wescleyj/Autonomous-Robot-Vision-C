@@ -1,7 +1,3 @@
-Aqui está uma proposta de `README.md` consolidado, cobrindo todas as quatro partes do projeto de Laboratório de Algoritmos e Estruturas de Dados I (LAEDI).
-
-O documento está estruturado para apresentar o projeto como um todo, dividindo as especificidades de cada etapa.
-
 -----
 
 # Projeto LAEDI — Análise de Imagens de Pista
