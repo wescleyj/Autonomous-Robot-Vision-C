@@ -93,5 +93,5 @@ Para executar com um arquivo de entrada:
 
 **Desenvolvido por:**
 
-  * Wescley Júnior
+  * Wescley Júnior — [wescley.dev](https://wescley.dev)
   * Giovanni Estevam
